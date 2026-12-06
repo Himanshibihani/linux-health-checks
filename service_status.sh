@@ -1,4 +1,4 @@
 #!/bin/bash
 echo "Checking SSH Service Status"
-systemctl status ssh
+echo "Saving service status logs"
 systemctl status ssh --no-pager
