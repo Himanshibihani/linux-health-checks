@@ -21,3 +21,5 @@ These scripts help monitor Linux server health
 Disk Threshold
 Users should investigate disk usage beyond 80%
 >>>>>>> bugfix/disk-threshold
+
+Temporary Notes
