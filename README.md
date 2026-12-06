@@ -23,4 +23,3 @@ Users should investigate disk usage beyond 80%
 >>>>>>> bugfix/disk-threshold
 
 Temporary Notes
-Bad Information
