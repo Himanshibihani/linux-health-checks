@@ -13,4 +13,6 @@ bash disk_check.sh
 bash memory_check.sh
 bash service_status.sh
 Log Rotation
-Service status logs can be archived for troubleshooting.
+Service status logs can be archived for troubleshooting
+Disk Threshold
+Users should investigate disk usage beyond 80%
