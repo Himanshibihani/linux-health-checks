@@ -6,3 +6,9 @@ Scripts:
 disk_check.sh
 memory_check.sh
 service_status.sh
+Usage
+Run:
+
+bash disk_check.sh
+bash memory_check.sh
+bash service_status.sh
