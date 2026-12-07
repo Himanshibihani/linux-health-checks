@@ -1,28 +1,15 @@
 Linux Health Checks
-Collection of shell scripts for basic Linux server health monitoring.
+Shell scripts for monitoring Linux servers.
 
-Scripts:
-
-disk_check.sh
-memory_check.sh
-service_status.sh
+Features
+Disk monitoring
+Memory monitoring
+SSH service monitoring
+Installation
+git clone REPO_URL
 Usage
-Run:
-
 bash disk_check.sh
 bash memory_check.sh
 bash service_status.sh
-Log Rotation
-Service status logs can be archived for troubleshooting
-<<<<<<< HEAD
-Monitoring
-These scripts help monitor Linux server health
-=======
-Disk Threshold
-Users should investigate disk usage beyond 80%
->>>>>>> bugfix/disk-threshold
-
-Temporary Notes
-Update Line 1
-Update Line 2
-Update Line 3
+Author
+Himanshi Bihani
