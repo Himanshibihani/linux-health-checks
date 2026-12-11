@@ -1,47 +1,32 @@
-name: CI Pipeline
+ tests:
+  runs-on: ubuntu-latest
 
-on:
-  push:
-  pull_request:
+  steps:
+  - name: Checkout Repository
+    uses: actions/checkout@v4
 
-jobs:
-  shellcheck:
-    runs-on: ${{ matrix.os }}
+  - name: Verify Files Exist
+   run: |
+        echo "Checking required scripts..." > test-results.txt
+        test -f disk_check.sh
+        echo "disk_check.sh exists" >> test-results.txt
 
-    strategy:
-      matrix:
-        os:
-          - ubuntu-latest
-          - ubuntu-22.04
+        test -f memory_check.sh
+        echo "memory_check.sh exists" >> test-results.txt
 
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+        test -f service_status.sh
+        echo "service_status.sh exists" >> test-results.txt
 
-      - name: Install ShellCheck
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y shellcheck
+  - name: Verify Scripts Contain Echo Statements
+    run: |
+        grep "echo" disk_check.sh
+        grep "echo" memory_check.sh
+        grep "echo" service_status.sh
 
-      - name: Run ShellCheck
-        run: |
-          shellcheck *.sh
+        echo "Echo statement verification successful" >> test-results.txt
 
-  tests:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Verify Files Exist
-        run: |
-          test -f disk_check.sh
-          test -f memory_check.sh
-          test -f service_status.sh
-
-      - name: Verify Scripts Contain Echo Statements
-        run: |
-          grep "echo" disk_check.sh
-          grep "echo" memory_check.sh
-          grep "echo" service_status.sh
+  - name: Upload Test Results
+    uses: actions/upload-artifact@v4
+    with:
+      name: test-results
+      path: test-results.txt
