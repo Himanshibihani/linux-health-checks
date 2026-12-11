@@ -1,32 +1,40 @@
- tests:
-  runs-on: ubuntu-latest
+name: CI Pipeline
 
-  steps:
-  - name: Checkout Repository
-    uses: actions/checkout@v4
+on:
+  push:
+  pull_request:
 
-  - name: Verify Files Exist
-   run: |
-        echo "Checking required scripts..." > test-results.txt
-        test -f disk_check.sh
-        echo "disk_check.sh exists" >> test-results.txt
+jobs:
+  tests:
+    runs-on: ubuntu-latest
 
-        test -f memory_check.sh
-        echo "memory_check.sh exists" >> test-results.txt
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-        test -f service_status.sh
-        echo "service_status.sh exists" >> test-results.txt
+      - name: Verify Files Exist
+        run: |
+          echo "Checking required scripts..." > test-results.txt
+          test -f disk_check.sh
+          echo "disk_check.sh exists" >> test-results.txt
 
-  - name: Verify Scripts Contain Echo Statements
-    run: |
-        grep "echo" disk_check.sh
-        grep "echo" memory_check.sh
-        grep "echo" service_status.sh
+          test -f memory_check.sh
+          echo "memory_check.sh exists" >> test-results.txt
 
-        echo "Echo statement verification successful" >> test-results.txt
+          test -f service_status.sh
+          echo "service_status.sh exists" >> test-results.txt
 
-  - name: Upload Test Results
-    uses: actions/upload-artifact@v4
-    with:
-      name: test-results
-      path: test-results.txt
+      - name: Verify Scripts Contain Echo Statements
+        run: |
+          grep "echo" disk_check.sh
+          grep "echo" memory_check.sh
+          grep "echo" service_status.sh
+
+          echo "Echo statement verification successful" >> test-results.txt
+
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+
+        with:
+          name: test-results
+          path: test-results.txt
