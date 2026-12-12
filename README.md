@@ -1,3 +1,5 @@
+[![CI Pipeline](https://github.com/Himanshibihani/linux-health-checks/actions/workflows/ci.yml/badge.svg)](https://github.com/Himanshibihani/linux-health-checks/actions/workflows/ci.yml)
+
 Linux Health Checks
 Shell scripts for monitoring Linux servers.
 
